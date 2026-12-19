@@ -1,257 +1,235 @@
-<p align="center">
-  <a href="https://inventoros.com"><img src="public/images/brand/inventoros_icon_transparent_512.png" alt="Inventoros" width="88" height="88"></a>
-</p>
-
-<h1 align="center">Inventoros</h1>
+<h1 align="center">Smart Inventory</h1>
 
 <p align="center">
-  Inventory management for the rest of us.<br>
-  Open-source inventory and warehouse management you host yourself: stock, orders, purchasing and shipping in one place.
+  <strong>Manage smarter. Grow faster.</strong><br>
+  Inventory, warehouses, purchasing, sales and fulfilment in one platform.
 </p>
 
 <p align="center">
-  <a href="https://inventoros.com"><b>Website</b></a> ·
-  <a href="https://inventoros.com/docs"><b>Docs</b></a> ·
-  <a href="https://inventoros.com/docs/getting-started"><b>Install</b></a> ·
-  <a href="CHANGELOG.md"><b>Changelog</b></a>
+  Maintained by <strong>PT Software House</strong> · Based on <a href="https://github.com/Inventoros/Inventoros">Inventoros</a>
 </p>
 
-<br>
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#getting-started">Get Started</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="#license">License</a>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="screenshots/readme/dashboard-dark.png">
-  <img src="screenshots/readme/dashboard-light.png" alt="The Inventoros dashboard with stock value, low-stock alerts, recent orders and purchase orders" width="100%">
-</picture>
+<p align="center">
+  <img alt="Laravel 13" src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white">
+  <img alt="PHP 8.4" src="https://img.shields.io/badge/PHP-8.4-777BB4?style=flat-square&logo=php&logoColor=white">
+  <img alt="Vue 3" src="https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white">
+  <img alt="Inertia v3" src="https://img.shields.io/badge/Inertia-v3-9553E9?style=flat-square">
+  <img alt="License: AGPL v3" src="https://img.shields.io/badge/License-AGPL--3.0-2563EB?style=flat-square">
+</p>
 
-## What it does
+## Overview
 
-<table>
-  <tr>
-    <td width="40%">
-      <h3>Restock before you run out</h3>
-      Minimum levels flag low stock on the dashboard. Raise a purchase order, receive it into the right bin, and the alert clears.
-    </td>
-    <td width="60%">
-      <img src=".github/demo/receive-stock.gif" alt="A low-stock alert, the purchase order that restocks it, and a clear dashboard once it is received">
-    </td>
-  </tr>
-  <tr>
-    <td width="60%">
-      <img src=".github/demo/order-to-ship.gif" alt="A customer order created for a saved customer and marked shipped from the order list">
-    </td>
-    <td width="40%">
-      <h3>From order to shipment</h3>
-      Write up an order for a saved customer, take payment, buy a label and mark it shipped. Customers can follow it in their own portal.
-    </td>
-  </tr>
-  <tr>
-    <td width="40%">
-      <h3>Every warehouse, down to the bin</h3>
-      Warehouses, aisles, shelves and bins, with transfers between sites and staff limited to the warehouses they work in.
-    </td>
-    <td width="60%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="screenshots/readme/products-dark.png">
-        <img src="screenshots/readme/products-light.png" alt="The inventory list with stock levels per product">
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td width="60%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="screenshots/readme/reports-dark.png">
-        <img src="screenshots/readme/reports-light.png" alt="The reports page with valuation, stock movement and sales reports">
-      </picture>
-    </td>
-    <td width="40%">
-      <h3>Reports you'll actually open</h3>
-      Valuation, stock movement, dead stock, turnover, margins and ABC analysis. Extend it with plugins, a REST and GraphQL API, and webhooks.
-    </td>
-  </tr>
-</table>
+Smart Inventory is an open-source inventory and warehouse management platform maintained by PT Software House for small and medium-sized businesses, retailers, wholesalers and growing distribution teams.
+
+Built on the Inventoros project, Smart Inventory brings product management, stock control, purchasing, sales and warehouse operations together. It is being adapted for businesses in Myanmar, with a focus on practical workflows and local business requirements.
+
+The project aims to support both self-hosted installations and a managed, subscription-based service. Managed hosting and billing are part of the product direction, not a claim that subscription functionality is already available in this repository.
 
 ## Features
 
-<table>
-<tr>
-<td width="33%" valign="top">
+The following modules are inherited from the upstream inventory platform. Availability may depend on the version, configuration and integrations enabled in this fork.
 
-**Inventory and products**
-- SKUs, pricing, categories, barcodes
-- Variants by size, colour, material
-- Kits and bundles from components
-- Assembly and work orders
-- Batch, lot, expiry and serial tracking
-- Code 128, EAN, UPC, Code 39, QR labels
-- Camera and keyboard-wedge scanning
-- SKU patterns with auto-generation
-- CSV import and export
-- Cycle counts and stock audits
+### Inventory and Products
 
-</td>
-<td width="33%" valign="top">
+- Product catalogue, categories, SKUs, barcodes and pricing
+- Product variants, kits, bundles and assemblies
+- Batch, lot, expiry and serial number tracking
+- Barcode and QR label generation and scanning
+- Stock levels, adjustments, reorder points and low-stock alerts
+- CSV import and export, cycle counts and stock audits
 
-**Warehouses**
-- Multiple warehouses with contacts
-- Staff limited to their warehouses
-- Warehouse switcher on every view
-- Transfers with tracking and transit status
-- Default warehouse per organization
-- Per-warehouse reorder points and capacity
-- Warehouse, aisle, shelf, bin
+### Warehouse Management
 
-</td>
-<td width="33%" valign="top">
+- Multiple warehouses and storage locations
+- Aisle, shelf and bin-level organization
+- Warehouse-specific staff access and switching
+- Internal and inter-warehouse stock transfers
+- Default warehouses, capacity and reorder levels
 
-**Orders and purchasing**
-- Order lifecycle with automatic stock updates
-- Order approval: pending, approved, rejected
-- Discounts, payments, refunds, AR aging
-- PDF invoices emailed to customers
-- Returns and exchanges (RMA)
-- Purchase orders emailed to suppliers
-- Receive into a chosen bin
+### Purchasing and Supplier Management
+
+- Supplier profiles and product-supplier relationships
+- Purchase orders and goods receiving
+- Receiving into specific warehouse locations
 - Supplier price history and ratings
-- Reorder points that draft purchase orders
+- Replenishment based on reorder points
+- Approval workflows for purchasing and stock operations
 
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
+### Sales and Order Management
 
-**Shipping and fulfilment**
-- Pick lists and price-free packing slips
+- Customer records and sales order lifecycle
+- Automatic stock updates during order processing
+- Discounts, payments, refunds and receivables aging
+- PDF invoices, returns and exchanges
+- Customer portal for orders, shipments, invoices and return requests
+
+### Shipping and Fulfilment
+
+- Picking lists and packing slips
 - Partial and manual shipments
-- EasyPost rates, labels, tracking, voids
-- Tracking webhooks with polling backstop
-- Optional shipment emails
+- EasyPost shipping integration when configured
+- Tracking webhooks, polling and shipment notifications
 
-</td>
-<td width="33%" valign="top">
+### Reports and Analytics
 
-**Customer portal**
-- B2B portal per organization
-- Orders, shipments, payments, balance
-- Invoice PDFs and return requests
+- Inventory valuation and stock movement
+- Sales, margins and stock turnover
+- Low stock, dead stock and ABC analysis
+- Custom report builder, scheduled reports
+- CSV, Excel and PDF export
 
-</td>
-<td width="33%" valign="top">
+### Organizations, Users and Permissions
 
-**Approvals**
-- Purchase orders, adjustments, transfers
-- Thresholds per workflow
-- Pending approvals page with a count
-- Every workflow off by default
+- Multi-organization support
+- Role-based permissions and custom roles
+- Warehouse-level access control
+- Two-factor authentication
+- API token management and activity logs
 
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
+### Integrations and Platform
 
-**Reports**
-- Valuation, movement, sales, margin
-- Low stock, dead stock, turnover, ABC
-- Custom report builder over 6 sources
-- Export to CSV, Excel or PDF
-- Scheduled report emails
+- REST API v1, GraphQL and MCP server
+- Webhooks, email notifications and templates
+- Plugin architecture with hooks and extensions
+- Installation wizard and update manager
+- Backup support, dark mode and command palette
 
-</td>
-<td width="33%" valign="top">
+## Technology Stack
 
-**Users and access**
-- 30+ granular permissions
-- Custom roles and permission sets
-- Two-factor authentication (TOTP)
-- API token management
+| Layer | Technology |
+| --- | --- |
+| Backend | PHP 8.4, Laravel 13 |
+| Frontend | Vue 3, Inertia.js v3 |
+| Styling | Tailwind CSS |
+| Database | PostgreSQL or MySQL |
+| Frontend tooling | Node.js 22, npm, Vite |
+| APIs | REST, GraphQL, MCP |
+| Authentication | Laravel authentication and Sanctum API tokens |
+| License | AGPL-3.0-only |
 
-</td>
-<td width="33%" valign="top">
+Version requirements reflect the supplied upstream README. Always check the fork's `composer.json`, `composer.lock`, `package.json` and related configuration before installing.
 
-**APIs**
-- REST API v1
-- GraphQL with depth and complexity limits
-- MCP server for AI clients
-- OpenAPI spec, served at `/docs/api`
-- Sanctum tokens with scoped abilities
+## Getting Started
 
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
+### Requirements
 
-**Plugins**
-- Hooks and filters
-- Plugin pages, widgets, menus, tabs
-- Signed plugins from the marketplace
-- Sample plugin with documentation
+- PHP 8.4 with the required extensions
+- Composer
+- Node.js 22 and npm
+- MySQL or PostgreSQL
+- Git
 
-</td>
-<td width="33%" valign="top">
+### Local Development
 
-**Notifications and webhooks**
-- Email via SMTP, Mailgun, SendGrid
-- Templates and per-user preferences
-- Signed webhooks with retries and logs
-
-</td>
-<td width="33%" valign="top">
-
-**Platform**
-- Multi-tenant organizations
-- Install wizard and update manager
-- Automatic backups before updates
-- Activity log with export
-- Dark mode and Ctrl+K command palette
-- 1000+ automated tests
-
-</td>
-</tr>
-</table>
-
-<p align="center"><sub><a href="docs/feature-overview.md">Every feature in detail</a></sub></p>
-
-<p align="center">
-  <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel_13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13"></a>
-  <a href="https://www.php.net"><img src="https://img.shields.io/badge/PHP_8.4-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.4"></a>
-  <a href="https://vuejs.org"><img src="https://img.shields.io/badge/Vue_3-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue 3"></a>
-  <a href="https://inertiajs.com"><img src="https://img.shields.io/badge/Inertia_v3-9553E9?style=for-the-badge&logo=inertia&logoColor=white" alt="Inertia v3"></a>
-  <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"></a>
-  <a href="https://www.postgresql.org"><img src="https://img.shields.io/badge/PostgreSQL_or_MySQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL or MySQL"></a>
-</p>
-
-## Quick start
-
-On a Linux server, one command installs Docker, generates secrets and starts everything:
+Clone your Smart Inventory fork and open the project directory. Replace `YOUR_USERNAME` with the GitHub account or organization that owns the fork.
 
 ```bash
-curl -fsSL https://inventoros.com/install.sh -o install.sh
-less install.sh
-sudo bash install.sh
+git clone https://github.com/YOUR_USERNAME/smart-inventory.git
+cd smart-inventory
+
+composer install
+npm ci
+npm run build
 ```
 
-If you run PHP 8.4 and Node.js 22 yourself, Composer works too ([guide](https://inventoros.com/docs/installation-composer)). Then open `/install` in your browser:
-
-<a href="https://packagist.org/packages/inventoros/inventoros"><img src="https://img.shields.io/packagist/v/inventoros/inventoros?style=for-the-badge&logo=packagist&logoColor=white&label=Packagist&color=F28D1A" alt="inventoros/inventoros on Packagist"></a>
+If an environment file does not already exist, create it from the example:
 
 ```bash
-composer create-project inventoros/inventoros inventoros --no-dev
-cd inventoros && npm ci && npm run build
+if [ ! -f .env ]; then
+    cp .env.example .env
+    php artisan key:generate
+fi
 ```
 
-Docker Compose, Coolify, cPanel and manual installs are in the [installation guides](https://inventoros.com/docs/getting-started). Upgrading from 1.0.x? Follow [UPGRADE.md](UPGRADE.md) once.
+If `.env` already exists, verify that `APP_KEY` has been configured. Do not regenerate the key on an existing installation. Configure the database and other settings as required by the fork.
 
-## Learn more
+Start the local application:
 
-- [All features](docs/feature-overview.md) · [Screenshots](docs/screenshots.md)
-- [Requirements, development setup and configuration](docs/development.md) · [cPanel deployment](CPANEL.md)
-- [API guide](docs/api/README.md) · [Endpoint list](docs/api-endpoints.md) · [MCP server](docs/mcp/README.md)
-- [Plugin development](docs/PLUGIN_DEVELOPMENT.md) · [External file storage](docs/external-storage.md)
-- [Contributing](CONTRIBUTING.md) · [Community and support](docs/community.md) · [Security policy](SECURITY.md)
+```bash
+php artisan serve
+```
+
+Open `http://127.0.0.1:8000/install` on a fresh installation and follow the setup wizard. For frontend development, run the Vite server in another terminal:
+
+```bash
+npm run dev
+```
+
+### Optional Demo Data
+
+If your fork includes the custom PT Myanmar seeder, and the application database has been set up, you can populate a local demo environment with the sample organization, suppliers, products, warehouses, locations and draft purchase orders:
+
+```bash
+php artisan db:seed --class=DemoDataSeeder
+```
+
+Use this only in a development or fixture environment; do not load sample data into a live customer database.
+
+### Production Deployment
+
+For deployment, configure the web server to serve Laravel's `public/` directory, set production environment variables, build the frontend assets and configure HTTPS, queues, scheduled tasks and backups as required by the application.
+
+Review the upstream [installation guides](https://inventoros.com/docs/getting-started) for reference. The upstream one-line installer and Packagist package install Inventoros, not this customized fork.
+
+## Development and Upstream
+
+Smart Inventory is a fork of [Inventoros](https://github.com/Inventoros/Inventoros). Keep the upstream repository configured so improvements and security fixes can be reviewed and merged into Smart Inventory.
+
+```bash
+git remote add upstream https://github.com/Inventoros/Inventoros.git
+git fetch upstream
+```
+
+Only add the upstream remote if it does not already exist. Review upstream changes and test them on a development branch before deploying them to production.
+
+## Documentation
+
+The following documentation is inherited from the upstream project. Some instructions, screenshots and names may still refer to Inventoros.
+
+| Topic | Reference |
+| --- | --- |
+| Features | [Feature overview](docs/feature-overview.md) |
+| Development and configuration | [Development guide](docs/development.md) |
+| Installation | [Upstream installation guides](https://inventoros.com/docs/getting-started) |
+| Screenshots | [Upstream screenshots](docs/screenshots.md) |
+| API | [API guide](docs/api/README.md) / [Endpoint list](docs/api-endpoints.md) |
+| MCP | [MCP server](docs/mcp/README.md) |
+| Plugins | [Plugin development](docs/PLUGIN_DEVELOPMENT.md) |
+| Deployment | [cPanel guide](CPANEL.md) / [External file storage](docs/external-storage.md) |
+| Security | [Security policy](SECURITY.md) |
+| Contributing | [Contribution guide](CONTRIBUTING.md) |
+| Change history | [Upstream changelog](CHANGELOG.md) |
 
 ## License
 
-Copyright (c) 2025-2026 Inventoros ([inventoros.com](https://inventoros.com)).
+Smart Inventory is a modified distribution of Inventoros, released under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).
 
-Inventoros is free, open-source software licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only). If you run a modified version of Inventoros as a network service, the AGPL requires you to offer your users the source code of that modified version.
+Original project copyright (c) 2025-2026 Inventoros ([inventoros.com](https://inventoros.com)).
 
-Releases up to and including v1.0.8 were published under the MIT license and remain available under those terms.
+Smart Inventory modifications and branding are maintained by PT Software House. The original copyright and license notices are retained.
+
+If you operate a modified version of the software as a network service, the AGPL requires that the users interacting with that modified version remotely be offered access to its corresponding source code under the terms of the license. For managed installations, the corresponding source must match the version actually deployed.
+
+Inventoros releases up to and including v1.0.8 were published under the MIT license and remain available under those terms.
+
+## Acknowledgements
+
+Smart Inventory is built on the work of the Inventoros maintainers and open-source contributors. PT Software House gratefully acknowledges their contributions to the original platform.
+
+- Original project: [Inventoros](https://github.com/Inventoros/Inventoros)
+- Original website: [inventoros.com](https://inventoros.com)
+- Original documentation: [Inventoros Docs](https://inventoros.com/docs)
+
+---
+
+<p align="center">
+  <strong>Smart Inventory</strong><br>
+  A project by PT Software House.
+</p>

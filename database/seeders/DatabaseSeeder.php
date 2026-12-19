@@ -30,10 +30,16 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $user = User::where('name', 'Test User')
+                    ->where('email', 'test@example.com')
+                    ->first();
+
+        if (empty($user)) {
+            User::factory()->create([
+                'name' => 'Test User',
+                'email' => 'test@example.com',
+            ]);
+        }
     }
 
     protected function fakerAvailable(): bool

@@ -40,6 +40,7 @@ return [
         'SAR' => ['symbol' => '﷼', 'name' => 'Saudi Riyal'],
         'RUB' => ['symbol' => '₽', 'name' => 'Российский рубль'],
         'HUF' => ['symbol' => 'Ft', 'name' => 'Hungarian Forint'],
+        'MMK' => ['symbol' => 'Ks', 'name' => 'Myanmar Kyat'],
     ],
 
     /*
